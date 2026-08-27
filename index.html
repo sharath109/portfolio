@@ -2,225 +2,2287 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>My Portfolio</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="style.css">
+    <title>Kommagoni Sharath | Data Analyst</title>
+
+    <style>
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080d1c;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        /* =========================
+           SCROLLBAR
+        ========================= */
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #080d1c;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(
+                #00d9ff,
+                #7c3aed
+            );
+            border-radius: 10px;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            background: rgba(8, 13, 28, 0.85);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid rgba(
+                255,
+                255,
+                255,
+                0.08
+            );
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+
+            height: 75px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 25px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+
+            background: linear-gradient(
+                90deg,
+                #00d9ff,
+                #8b5cf6,
+                #ec4899
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            font-size: 14px;
+            color: #dbeafe;
+
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00d9ff;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            position: relative;
+
+            padding: 120px 20px 80px;
+
+            background:
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(0, 217, 255, 0.16),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 80% 70%,
+                    rgba(124, 58, 237, 0.20),
+                    transparent 30%
+                ),
+
+                #080d1c;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+        }
+
+
+        /* PROFILE PHOTO */
+
+        .profile-photo {
+            width: 155px;
+            height: 155px;
+
+            margin: 0 auto 25px;
+
+            padding: 4px;
+
+            border-radius: 50%;
+
+            background: linear-gradient(
+                135deg,
+                #00d9ff,
+                #7c3aed,
+                #ec4899
+            );
+
+            box-shadow:
+                0 0 25px rgba(
+                    0,
+                    217,
+                    255,
+                    0.45
+                );
+
+            animation: floatPhoto 4s ease-in-out infinite;
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            background: #111827;
+        }
+
+        @keyframes floatPhoto {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+
+        .hero-small {
+            color: #38bdf8;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(
+                42px,
+                7vw,
+                78px
+            );
+
+            font-weight: 900;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(
+                90deg,
+                #00d9ff,
+                #8b5cf6,
+                #ec4899
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+
+            color: #e2e8f0;
+
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            max-width: 720px;
+
+            margin: auto;
+
+            color: #aab4c8;
+
+            line-height: 1.8;
+
+            font-size: 16px;
+        }
+
+
+        /* HERO BUTTONS */
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+
+            gap: 15px;
+
+            margin-top: 35px;
+
+            flex-wrap: wrap;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+
+            padding: 14px 25px;
+
+            border-radius: 30px;
+
+            font-weight: 700;
+
+            transition: 0.3s;
+
+            display: inline-block;
+        }
+
+        .primary-btn {
+
+            background: linear-gradient(
+                90deg,
+                #00c6ff,
+                #7c3aed
+            );
+
+            box-shadow:
+                0 8px 25px rgba(
+                    0,
+                    198,
+                    255,
+                    0.25
+                );
+        }
+
+        .secondary-btn {
+
+            border: 1px solid #334155;
+
+            background: rgba(
+                255,
+                255,
+                255,
+                0.04
+            );
+        }
+
+        .primary-btn:hover,
+        .secondary-btn:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 12px 30px rgba(
+                    0,
+                    217,
+                    255,
+                    0.25
+                );
+        }
+
+
+        .hero-social {
+            margin-top: 25px;
+
+            display: flex;
+            justify-content: center;
+
+            gap: 25px;
+
+            color: #94a3b8;
+        }
+
+        .hero-social a:hover {
+            color: #38bdf8;
+        }
+
+
+        /* =========================
+           GENERAL SECTION
+        ========================= */
+
+        .section {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding: 110px 25px;
+        }
+
+        .section-heading {
+            text-align: center;
+
+            margin-bottom: 55px;
+        }
+
+        .section-heading p {
+            color: #22d3ee;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 {
+
+            font-size: 42px;
+
+            font-weight: 800;
+        }
+
+        .section-heading h2 span {
+            background: linear-gradient(
+                90deg,
+                #00d9ff,
+                #8b5cf6,
+                #ec4899
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about-container {
+
+            display: grid;
+
+            grid-template-columns:
+                1.5fr 1fr;
+
+            gap: 30px;
+        }
+
+        .about-card,
+        .stat-card {
+
+            background: linear-gradient(
+                145deg,
+                rgba(30, 41, 59, 0.9),
+                rgba(15, 23, 42, 0.9)
+            );
+
+            border: 1px solid rgba(
+                255,
+                255,
+                255,
+                0.08
+            );
+
+            border-radius: 20px;
+
+            padding: 35px;
+
+            transition: 0.35s;
+        }
+
+        .about-card:hover,
+        .stat-card:hover {
+
+            transform: translateY(-7px);
+
+            border-color: #38bdf8;
+
+            box-shadow:
+                0 15px 40px rgba(
+                    0,
+                    0,
+                    0,
+                    0.3
+                );
+        }
+
+        .card-icon {
+
+            font-size: 45px;
+
+            margin-bottom: 15px;
+        }
+
+        .about-card h3 {
+
+            font-size: 26px;
+
+            margin-bottom: 20px;
+        }
+
+        .about-card p {
+
+            color: #aab4c8;
+
+            line-height: 1.8;
+
+            margin-bottom: 15px;
+        }
+
+        .about-stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+        .stat-card {
+
+            text-align: center;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            min-height: 150px;
+        }
+
+        .stat-card h3 {
+
+            font-size: 28px;
+
+            background: linear-gradient(
+                90deg,
+                #22d3ee,
+                #a78bfa
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            color: #94a3b8;
+        }
+
+
+        /* =========================
+           EDUCATION
+        ========================= */
+
+        .education-container {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .education-card {
+
+            position: relative;
+
+            padding: 35px 25px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #1e293b,
+                    #111827
+                );
+
+            border: 1px solid #263449;
+
+            text-align: center;
+
+            transition: 0.35s;
+
+            overflow: hidden;
+        }
+
+        .education-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 120px;
+            height: 120px;
+
+            border-radius: 50%;
+
+            background: #06b6d4;
+
+            filter: blur(70px);
+
+            opacity: 0.15;
+
+            top: -40px;
+            right: -40px;
+        }
+
+        .education-card:hover {
+
+            transform: translateY(-8px);
+
+            border-color: #8b5cf6;
+        }
+
+        .education-icon {
+
+            font-size: 42px;
+
+            margin-bottom: 15px;
+        }
+
+        .education-year {
+
+            color: #22d3ee;
+
+            font-weight: bold;
+
+            font-size: 14px;
+        }
+
+        .education-card h3 {
+
+            margin: 15px 0 8px;
+
+            font-size: 21px;
+        }
+
+        .education-card h4 {
+
+            color: #a78bfa;
+
+            margin-bottom: 15px;
+        }
+
+        .education-card p {
+
+            color: #94a3b8;
+
+            line-height: 1.6;
+
+            margin-bottom: 15px;
+        }
+
+        .education-card strong {
+
+            color: #f8fafc;
+        }
+
+
+        /* =========================
+           SKILLS
+        ========================= */
+
+        .skills-container {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+        .skill-card {
+
+            padding: 28px 18px;
+
+            text-align: center;
+
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #1e293b,
+                    #111827
+                );
+
+            border: 1px solid #263449;
+
+            transition: 0.35s;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .skill-card:hover {
+
+            transform: translateY(-8px)
+                       scale(1.02);
+
+            border-color: #22d3ee;
+
+            box-shadow:
+                0 12px 35px rgba(
+                    34,
+                    211,
+                    238,
+                    0.12
+                );
+        }
+
+        .skill-icon {
+
+            font-size: 40px;
+
+            margin-bottom: 15px;
+        }
+
+        .skill-card h3 {
+
+            margin-bottom: 8px;
+
+            font-size: 18px;
+        }
+
+        .skill-card p {
+
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================
+           PROJECTS
+        ========================= */
+
+        .projects-container {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .project-card {
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #1e293b,
+                    #111827
+                );
+
+            border: 1px solid #263449;
+
+            transition: 0.35s;
+
+            position: relative;
+        }
+
+        .project-card:hover {
+
+            transform: translateY(-10px);
+
+            border-color: #8b5cf6;
+
+            box-shadow:
+                0 18px 40px rgba(
+                    124,
+                    58,
+                    237,
+                    0.15
+                );
+        }
+
+        .project-top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 25px;
+
+            color: #38bdf8;
+
+            font-weight: 800;
+        }
+
+        .project-top span:last-child {
+
+            font-size: 32px;
+        }
+
+        .project-card h3 {
+
+            font-size: 22px;
+
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+
+            color: #94a3b8;
+
+            line-height: 1.7;
+
+            font-size: 14px;
+
+            margin-bottom: 15px;
+        }
+
+        .tech-tags {
+
+            display: flex;
+
+            gap: 8px;
+
+            flex-wrap: wrap;
+
+            margin: 20px 0;
+        }
+
+        .tech-tags span {
+
+            padding: 6px 11px;
+
+            border-radius: 20px;
+
+            background: rgba(
+                56,
+                189,
+                248,
+                0.1
+            );
+
+            color: #38bdf8;
+
+            font-size: 12px;
+
+            border: 1px solid rgba(
+                56,
+                189,
+                248,
+                0.2
+            );
+        }
+
+        .project-btn {
+
+            color: #ffffff;
+
+            font-weight: 700;
+
+            display: inline-block;
+
+            margin-top: 5px;
+
+            transition: 0.3s;
+        }
+
+        .project-btn:hover {
+
+            color: #22d3ee;
+
+            transform: translateX(5px);
+        }
+
+
+        /* =========================
+           RESUME
+        ========================= */
+
+        .resume-box {
+
+            padding: 55px;
+
+            border-radius: 25px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 30px;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #0e7490,
+                    #4338ca,
+                    #7e22ce
+                );
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .resume-box::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 250px;
+            height: 250px;
+
+            background: rgba(
+                255,
+                255,
+                255,
+                0.08
+            );
+
+            border-radius: 50%;
+
+            right: -80px;
+            top: -100px;
+        }
+
+        .resume-content {
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+        .resume-content > p:first-child {
+
+            letter-spacing: 2px;
+
+            font-size: 13px;
+
+            margin-bottom: 10px;
+        }
+
+        .resume-content h2 {
+
+            font-size: 35px;
+
+            margin-bottom: 12px;
+        }
+
+        .resume-content h2 span {
+
+            color: #67e8f9;
+        }
+
+        .resume-content p:last-child {
+
+            color: #dbeafe;
+
+            line-height: 1.6;
+        }
+
+        .resume-box .primary-btn {
+
+            background: #ffffff;
+
+            color: #312e81;
+
+            position: relative;
+
+            z-index: 2;
+
+            white-space: nowrap;
+        }
+
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact-container {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+        .contact-card {
+
+            padding: 30px 18px;
+
+            text-align: center;
+
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #1e293b,
+                    #111827
+                );
+
+            border: 1px solid #263449;
+
+            transition: 0.35s;
+        }
+
+        .contact-card:hover {
+
+            transform: translateY(-8px);
+
+            border-color: #ec4899;
+        }
+
+        .contact-icon {
+
+            font-size: 38px;
+
+            margin-bottom: 15px;
+        }
+
+        .contact-card h3 {
+
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            word-break: break-word;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            text-align: center;
+
+            padding: 45px 20px;
+
+            border-top: 1px solid #1e293b;
+
+            background: #050914;
+        }
+
+        footer h3 {
+
+            font-size: 22px;
+
+            margin-bottom: 10px;
+        }
+
+        footer h3 span {
+
+            color: #22d3ee;
+        }
+
+        footer p {
+
+            color: #64748b;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================
+           ANIMATION
+        ========================= */
+
+        .section,
+        .hero-content {
+
+            animation: fadeUp 0.8s ease;
+        }
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(25px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .skills-container {
+
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+            .projects-container {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .contact-container {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .nav-container {
+
+                height: auto;
+
+                padding: 18px;
+                
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+            nav {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+                gap: 12px;
+            }
+
+            .hero {
+
+                padding-top: 170px;
+            }
+
+            .hero h1 {
+
+                font-size: 40px;
+            }
+
+            .hero h2 {
+
+                font-size: 23px;
+            }
+
+            .about-container {
+
+                grid-template-columns: 1fr;
+            }
+
+            .education-container {
+
+                grid-template-columns: 1fr;
+            }
+
+            .skills-container {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .projects-container {
+
+                grid-template-columns: 1fr;
+            }
+
+            .resume-box {
+
+                flex-direction: column;
+
+                text-align: center;
+
+                padding: 35px 25px;
+            }
+
+            .contact-container {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 430px) {
+
+            .skills-container {
+
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+
+                flex-direction: column;
+            }
+
+            .primary-btn,
+            .secondary-btn {
+
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 
 <body>
 
-    <!-- Navigation -->
-    <header>
-        <nav class="navbar">
 
-            <h2 class="logo">Portfolio</h2>
+    <!-- ================= NAVBAR ================= -->
 
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#resume">Resume</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+    <header class="navbar">
 
-        </nav>
+        <div class="nav-container">
+
+            <a href="#home" class="logo">
+                Kommagoni Sharath
+            </a>
+
+            <nav>
+
+                <a href="#home">Home</a>
+
+                <a href="#about">About</a>
+
+                <a href="#education">Education</a>
+
+                <a href="#skills">Skills</a>
+
+                <a href="#projects">Projects</a>
+
+                <a href="#resume">Resume</a>
+
+                <a href="#contact">Contact</a>
+
+            </nav>
+
+        </div>
+
     </header>
 
 
-    <!-- Home -->
+
+    <!-- ================= HERO ================= -->
+
     <section id="home" class="hero">
 
         <div class="hero-content">
 
-            <p class="intro">Hello, I'm</p>
 
-            <h1>Kommagoni Sharath</h1>
+            <div class="profile-photo">
 
-            <h2>Data Analyst</h2>
+                <img src="profile.jpg"
+                     alt="Kommagoni Sharath">
+                     
+                     Hello, I'm
 
-            <p>
-                <p>
-    I am an aspiring Data Analyst passionate about working with data,
-    finding meaningful insights, and solving problems through data analysis.
+            </div>
+
+
+           
+
+            <h1>
+                KOMMAGONI
+                <span>SHARATH</span>
+            </h1>
+
+
+            <h2>
+                Aspiring Data Analyst
+            </h2>
+
+
+        <p class="hero-description">
+    Currently pursuing B.Tech in Computer Engineering with a
+    specialization in Artificial Intelligence, passionate about
+    Data Analysis, Python, SQL and Machine Learning.
 </p>
-            </p>
 
-            <a href="#projects" class="btn">View My Work</a>
+            <div class="hero-buttons">
+
+                <a href="#projects"
+                   class="primary-btn">
+
+                    View My Projects
+
+                </a>
+
+
+                <a href="resume.pdf"
+                   download
+                   class="secondary-btn">
+
+                    Download Resume
+
+                </a>
+
+            </div>
+
+
+            <div class="hero-social">
+
+                <a href="https://github.com/sharath109"
+                   target="_blank">
+
+                    GitHub
+
+                </a>
+
+                <a href="#contact">
+
+                    LinkedIn
+
+                </a>
+
+            </div>
 
         </div>
 
     </section>
 
 
-    <!-- About -->
-    
-   <section id="about" class="section">
 
-    <h2>About Me</h2>
+    <!-- ================= ABOUT ================= -->
 
-    <p>
-        I am an aspiring Data Analyst with an interest in
-        turning data into meaningful insights. I am currently
-        developing my skills in Excel, SQL, Python and Power BI.
-        I enjoy learning new technologies and working on projects
-        that help me understand and analyze data.
-    </p>
-
-</section>
+    <section id="about"
+             class="section">
 
 
+        <div class="section-heading">
 
-    <!-- Skills -->
-    <section id="skills" class="section">
+            <p>
+                GET TO KNOW ME
+            </p>
 
-    <h2>My Skills</h2>
+            <h2>
+                About <span>Me</span>
+            </h2>
 
-    <div class="skills-container">
-
-        <div class="skill-card">
-            <h3>Excel</h3>
-            <p>Currently learning data analysis and Excel fundamentals.</p>
         </div>
 
-        <div class="skill-card">
-            <h3>SQL</h3>
-            <p>Currently learning SQL queries and database fundamentals.</p>
+
+        <div class="about-container">
+
+
+            <div class="about-card">
+
+                <div class="card-icon">
+                    👨‍💻
+                </div>
+
+                <h3>
+                    I'm Kommagoni Sharath
+                </h3>
+
+
+                <p>
+
+                    I am a creative and motivated B.Tech
+                    Computer Engineering student specializing
+                    in Artificial Intelligence.
+
+                </p>
+
+
+                <p>
+
+                    I am passionate about Python, SQL,
+                    Data Analysis, Artificial Intelligence,
+                    Machine Learning and Web Development.
+
+                </p>
+
+
+                <p>
+
+                    I enjoy designing and building practical
+                    digital products while continuously
+                    improving my technical and
+                    problem-solving skills.
+
+                </p>
+
+            </div>
+
+
+            <div class="about-stats">
+
+
+                <div class="stat-card">
+
+                    <h3>
+                        AI
+                    </h3>
+
+                    <p>
+                        Specialization
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <h3>
+                        Python
+                    </h3>
+
+                    <p>
+                        Programming
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <h3>
+                        SQL
+                    </h3>
+
+                    <p>
+                        Database
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <h3>
+                        Data
+                    </h3>
+
+                    <p>
+                        Analysis
+                    </p>
+
+                </div>
+
+
+            </div>
+
         </div>
 
-        <div class="skill-card">
-            <h3>Python</h3>
-            <p>Learning Python fundamentals for data analysis.</p>
+    </section>
+
+
+
+    <!-- ================= EDUCATION ================= -->
+
+    <section id="education"
+             class="section">
+
+
+        <div class="section-heading">
+
+            <p>
+                MY ACADEMIC JOURNEY
+            </p>
+
+            <h2>
+                My <span>Education</span>
+            </h2>
+
         </div>
 
-        <div class="skill-card">
-            <h3>HTML & CSS</h3>
-            <p>Building responsive and user-friendly web pages.</p>
+
+        <div class="education-container">
+
+
+            <div class="education-card">
+
+                <div class="education-icon">
+                    🎓
+                </div>
+
+                <span class="education-year">
+                    2023 - 2027
+                </span>
+
+                <h3>
+                    B.Tech in Computer Engineering
+                </h3>
+
+                <h4>
+                    Artificial Intelligence
+                </h4>
+
+                <p>
+
+                    U.V. Patel College of Engineering,
+                    Ganpat University
+
+                </p>
+
+                <strong>
+                    CGPA: 6.98
+                </strong>
+
+            </div>
+
+
+
+            <div class="education-card">
+
+                <div class="education-icon">
+                    📚
+                </div>
+
+                <span class="education-year">
+                    2021 - 2023
+                </span>
+
+                <h3>
+                    Class XII
+                </h3>
+
+                <p>
+                    SR Junior College Hyderabad
+                </p>
+
+                <strong>
+                    Percentage: 89.5%
+                </strong>
+
+            </div>
+
+
+
+            <div class="education-card">
+
+                <div class="education-icon">
+                    🏫
+                </div>
+
+                <span class="education-year">
+                    2020 - 2021
+                </span>
+
+                <h3>
+                    Class X
+                </h3>
+
+                <p>
+                    Pragathi School-Urumadla,
+                    Nalgonda
+                </p>
+
+                <strong>
+                    Percentage: 97%
+                </strong>
+
+            </div>
+
+
         </div>
 
+    </section>
+
+
+
+    <!-- ================= DATA ANALYST SKILLS ================= -->
+
+    <section id="skills"
+             class="section">
+
+
+        <div class="section-heading">
+
+            <p>
+                MY TECHNICAL TOOLKIT
+            </p>
+
+            <h2>
+                Data Analyst
+                <span>Skills</span>
+            </h2>
+
+        </div>
+
+
+        <div class="skills-container">
+
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+                    🐍
+                </div>
+
+                <h3>
+                    Python
+                </h3>
+
+                <p>
+                    Programming & Data Analysis
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+                    🗄️
+                </div>
+
+                <h3>
+                    SQL
+                </h3>
+
+                <p>
+                    Data Queries & Analysis
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+                    🐬
+                </div>
+
+                <h3>
+                    MySQL
+                </h3>
+
+                <p>
+                    Database Management
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+                    🐼
+                </div>
+
+                <h3>
+                    Pandas
+                </h3>
+
+                <p>
+                    Data Manipulation
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+                    🔢
+                </div>
+
+                <h3>
+                    NumPy
+                </h3>
+
+                <p>
+                    Numerical Computing
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Matplotlib
+                </h3>
+
+                <p>
+                    Data Visualization
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+                    🎯
+                </div>
+
+                <h3>
+                    Scikit-learn
+                </h3>
+
+                <p>
+                    Machine Learning
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+                    🤖
+                </div>
+
+                <h3>
+                    Machine Learning
+                </h3>
+
+                <p>
+                    ML Fundamentals
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+                    🧠
+                </div>
+
+                <h3>
+                    Deep Learning
+                </h3>
+
+                <p>
+                    Neural Networks & CNN
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+                    📝
+                </div>
+
+                <h3>
+                    NLP
+                </h3>
+
+                <p>
+                    Natural Language Processing
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+                    🔍
+                </div>
+
+                <h3>
+                    Data Analysis
+                </h3>
+
+                <p>
+                    Data Cleaning & Insights
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+                    💻
+                </div>
+
+                <h3>
+                    Git & GitHub
+                </h3>
+
+                <p>
+                    Version Control
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= PROJECTS ================= -->
+
+    <section id="projects"
+             class="section">
+
+
+        <div class="section-heading">
+
+            <p>
+                MY RECENT WORK
+            </p>
+
+            <h2>
+                Featured <span>Projects</span>
+            </h2>
+
+        </div>
+
+
+        <div class="projects-container">
+
+
+            <!-- IMAGE GALLERY -->
+
+            <div class="project-card">
+
+                <div class="project-top">
+
+                    <span>
+                        01
+                    </span>
+
+                    <span>
+                        🖼️
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    Responsive Image Gallery
+                </h3>
+
+
+                <p>
+
+                    A responsive image gallery built using
+                    HTML, CSS and JavaScript with category
+                    filtering, hover effects, lightbox view
+                    and next/previous navigation.
+
+                </p>
+
+
+                <div class="tech-tags">
+
+                    <span>
+                        HTML
+                    </span>
+
+                    <span>
+                        CSS
+                    </span>
+
+                    <span>
+                        JavaScript
+                    </span>
+
+                </div>
+
+
+                <a href="https://sharath109.github.io/Image-gallery/"
+                   target="_blank"
+                   class="project-btn">
+
+                    Live Demo →
+
+                </a>
+
+            </div>
+
+
+
+            <!-- CALCULATOR -->
+
+            <div class="project-card">
+
+                <div class="project-top">
+
+                    <span>
+                        02
+                    </span>
+
+                    <span>
+                        🧮
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    Interactive Calculator
+                </h3>
+
+
+                <p>
+
+                    A functional calculator built using
+                    HTML, CSS and JavaScript supporting
+                    arithmetic operations, backspace,
+                    keyboard input and real-time results.
+
+                </p>
+
+
+                <div class="tech-tags">
+
+                    <span>
+                        HTML
+                    </span>
+
+                    <span>
+                        CSS
+                    </span>
+
+                    <span>
+                        JavaScript
+                    </span>
+
+                </div>
+
+
+                <a href="#"
+                   class="project-btn">
+
+                    View Project →
+
+                </a>
+
+            </div>
+
+
+
+            <!-- AI CROP -->
+
+            <div class="project-card">
+
+                <div class="project-top">
+
+                    <span>
+                        03
+                    </span>
+
+                    <span>
+                        🌱
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    AI Crop Disease Detection
+                </h3>
+
+
+                <p>
+
+                    Developed an AI-powered crop disease
+                    detection system using deep learning
+                    to identify plant diseases from
+                    leaf images.
+
+                </p>
+
+
+                <p>
+
+                    Implemented image preprocessing,
+                    data augmentation, CNN-based
+                    classification and model evaluation
+                    techniques.
+
+                </p>
+
+
+                <div class="tech-tags">
+
+                    <span>
+                        Python
+                    </span>
+
+                    <span>
+                        CNN
+                    </span>
+
+                    <span>
+                        Deep Learning
+                    </span>
+
+                </div>
+
+
+                <a href="#"
+                   class="project-btn">
+
+                    View Project →
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= RESUME ================= -->
+
+    <section id="resume"
+             class="section">
+
+
+        <div class="resume-box">
+
+
+            <div class="resume-content">
+
+                <p>
+                    WANT TO KNOW MORE?
+                </p>
+
+                <h2>
+                    Check Out My
+                    <span>Resume</span>
+                </h2>
+
+                <p>
+
+                    Explore my education, technical skills,
+                    projects and professional profile.
+
+                </p>
+
+            </div>
+
+
+            <a href="resume.pdf"
+               download
+               class="primary-btn">
+
+                Download Resume ↓
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CONTACT ================= -->
+
+    <section id="contact"
+             class="section">
+
+
+        <div class="section-heading">
+
+            <p>
+                LET'S CONNECT
+            </p>
+
+            <h2>
+                Contact <span>Me</span>
+            </h2>
+
+        </div>
+
+
+        <div class="contact-container">
+
+
+            <!-- EMAIL -->
+
+            <a href="mailto:sharathgoud1447@gmail.com"
+               class="contact-card">
+
+                <div class="contact-icon">
+                    ✉️
+                </div>
+
+                <h3>
+                    Email
+                </h3>
+
+                <p>
+                    sharathgoud1447@gmail.com
+                </p>
+
+            </a>
+
+
+
+            <!-- PHONE -->
+
+            <a href="tel:+917095647026"
+               class="contact-card">
+
+                <div class="contact-icon">
+                    📞
+                </div>
+
+                <h3>
+                    Phone
+                </h3>
+
+                <p>
+                    +91-7095647026
+                </p>
+
+            </a>
+
+
+
+            <!-- GITHUB -->
+
+            <a href="https://github.com/sharath109"
+               target="_blank"
+               class="contact-card">
+
+                <div class="contact-icon">
+                    💻
+                </div>
+
+                <h3>
+                    GitHub
+                </h3>
+
+                <p>
+                    github.com/sharath109
+                </p>
+
+            </a>
+
+
+
+            <!-- LINKEDIN -->
+
+            <a href="https://www.linkedin.com/in/sharath-kommagoni-48014b39a/"
+   target="_blank"
+   class="contact-card">
+
+    <div class="contact-icon">
+        🔗
     </div>
 
-</section>
-    <!-- Projects -->
-     <section id="projects" class="section">
+    <h3>LinkedIn</h3>
 
-    <h2>My Projects</h2>
+    <p>Connect with me</p>
 
-    <div class="projects-container">
-
-        <!-- Project 1 -->
-        <div class="project-card">
-
-            <h3>🖼️ Image Gallery</h3>
-
-            <p>
-                A responsive image gallery built using HTML, CSS
-                and JavaScript with categories, hover effects,
-                lightbox and next/previous image navigation.
-            </p>
-
-            
-
-        </div>
-
-
-        <!-- Project 2 -->
-        <div class="project-card">
-
-            <h3>🧮 Calculator</h3>
-
-            <p>
-                A functional calculator built using HTML, CSS
-                and JavaScript with arithmetic operations,
-                clear button, backspace and keyboard support.
-            </p>
-
-            
-
-        </div>
-
-
-        <!-- Project 3 -->
-        <div class="project-card">
-
-            <h3>🌱 AI Crop Detection</h3>
-
-            <p>
-                An AI-based crop detection project designed to
-                identify crops from images using artificial
-                intelligence and machine learning techniques.
-            </p>
-
-            
-
-        </div>
-
-    </div>
-
-</section>
-    <section id="resume" class="section resume-section">
-
-        <h2>My Resume</h2>
-
-        <p>
-            Interested in knowing more about my education,
-            skills and experience?
-        </p>
-
-        <a href="resume.pdf" class="btn" download>
-    Download Resume
 </a>
 
+
+        </div>
+
     </section>
 
 
-    <!-- Contact -->
-    
-<section id="contact" class="section">
 
-    <h2>Contact Me</h2>
+    <!-- ================= FOOTER ================= -->
 
-    <div class="contact-info">
-
-        <p>
-    <strong>Email:</strong>
-    <a href="mailto:sharathgoud1447@gmail.com">
-        sharathgoud1447@gmail.com
-    </a>
-</p>
-
-<p>
-    <strong>Phone:</strong>
-    <a href="tel:+917095647026">
-        +91-7095647026
-    </a>
-</p>
-        <p>
-            <strong>Location:</strong>
-            Hyderabad, India
-        </p>
-
-    </div>
-
-</section>
-
-
-
-    
-
-
-    <!-- Footer -->
     <footer>
 
-        <p>© 2026 Your Name. All Rights Reserved.</p>
+        <div class="footer-content">
+
+            <h3>
+                Kommagoni
+                <span>Sharath</span>
+            </h3>
+
+            <p>
+                Data • Technology • Learning
+            </p>
+
+            <p class="copyright">
+
+                © 2026 Kommagoni Sharath.
+                All Rights Reserved.
+
+            </p>
+
+        </div>
 
     </footer>
 
 
-    <script src="script.js"></script>
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        /* Highlight navbar link while scrolling */
+
+        const sections =
+            document.querySelectorAll("section");
+
+        const navLinks =
+            document.querySelectorAll("nav a");
+
+
+        window.addEventListener("scroll", () => {
+
+            let current = "";
+
+            sections.forEach(section => {
+
+                const sectionTop =
+                    section.offsetTop - 150;
+
+                if (
+                    window.scrollY >= sectionTop
+                ) {
+
+                    current =
+                        section.getAttribute("id");
+
+                }
+
+            });
+
+
+            navLinks.forEach(link => {
+
+                link.style.color = "";
+
+                if (
+                    link.getAttribute("href")
+                    === "#" + current
+                ) {
+
+                    link.style.color =
+                        "#22d3ee";
+
+                }
+
+            });
+
+        });
+
+
+        /* Simple page-load effect */
+
+        window.addEventListener(
+            "load",
+            () => {
+
+                document.body.style.opacity = "1";
+
+            }
+        );
+
+    </script>
+
 
 </body>
 
